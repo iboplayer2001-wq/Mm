@@ -1,0 +1,71 @@
+/* ===== نجوم براقة + حركات ===== */
+#stars{position:absolute;top:0;inset-inline:0;height:360px;pointer-events:none;overflow:hidden;z-index:0;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.lib-in{position:relative;z-index:1}
+.st{position:absolute;display:block;opacity:0;animation:tw var(--d,3s) ease-in-out var(--l,0s) infinite;will-change:transform,opacity}
+.st svg{width:100%;height:100%;fill:currentColor;stroke:none;filter:drop-shadow(0 0 4px currentColor) drop-shadow(0 0 10px rgba(160,110,255,.9))}
+.st.dot{border-radius:50%;background:currentColor;box-shadow:0 0 6px currentColor,0 0 14px rgba(170,120,255,.8)}
+@keyframes tw{0%,100%{opacity:.08;transform:scale(.55) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+.shoot{position:absolute;top:30px;inset-inline-end:-10%;width:90px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff);box-shadow:0 0 8px #c9a8ff;opacity:0;transform:rotate(25deg);animation:shoot 7s ease-in 2s infinite}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(25deg)}3%{opacity:1}12%{opacity:0;transform:translate(-420px,200px) rotate(25deg)}100%{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes glow{0%,100%{box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 0 0 rgba(106,165,255,.55)}50%{box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 0 14px rgba(106,165,255,0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.greet h1{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+.greet p{animation:rise .6s .12s cubic-bezier(.2,.8,.2,1) both}
+.topbar,.chips{animation:fade .6s both}
+#books>*{animation:rise .5s cubic-bezier(.2,.8,.2,1) backwards}
+#books>:nth-child(1){animation-delay:0.20s}#books>:nth-child(2){animation-delay:0.25s}#books>:nth-child(3){animation-delay:0.30s}#books>:nth-child(4){animation-delay:0.35s}#books>:nth-child(5){animation-delay:0.40s}#books>:nth-child(6){animation-delay:0.45s}#books>:nth-child(7){animation-delay:0.50s}#books>:nth-child(8){animation-delay:0.55s}#books>:nth-child(9){animation-delay:0.60s}#books>:nth-child(10){animation-delay:0.65s}#books>:nth-child(11){animation-delay:0.70s}#books>:nth-child(12){animation-delay:0.75s}
+.fold,.note{transition:transform .2s,box-shadow .2s}.fold:active,.note:active{transform:scale(.96)}
+@media(hover:hover){.fold:hover,.note:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.45)}}
+#fab{animation:glow 2.6s ease-in-out infinite}
+#fab svg{transition:transform .3s}#fab:active svg{transform:rotate(90deg)}
+#navpill button{transition:transform .15s,background-color .2s}
+#scrim{animation:fade .2s both}
+#ed:not([hidden]){animation:fade .3s both}
+#tb .pill{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+.sheet{animation:fade .35s both}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}.st{opacity:.7}}
+/* ===== أيقونات متدرجة وردي ← بنفسجي ← أزرق ===== */
+svg{stroke:url(#icg)}
+.fold svg,.ib[aria-pressed=true] svg,.li.bad svg,#delPage svg,#delBook svg,.main svg{stroke:currentColor}
+svg *{stroke:inherit}
+#fab{background:#1b1d2b;border:1.5px solid #4a3f7a}
+#fab svg{filter:drop-shadow(0 0 6px rgba(190,130,255,.7))}
+.ib:not([aria-pressed=true]) svg,.round svg,#navpill svg,.tile svg{filter:drop-shadow(0 0 3px rgba(190,130,255,.35))}
+
+/* ===== شريط أدوات جديد ===== */
+#tb .pill{background:rgba(22,18,38,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-color:#3b3360;box-shadow:0 8px 28px rgba(60,20,120,.45)}
+.ib[data-t]{width:46px;height:46px;min-height:46px;border-radius:14px;transition:background .2s,transform .2s,box-shadow .2s}
+.ib[data-t][aria-pressed=true]{background:linear-gradient(135deg,#ff6fb5,#a06bff 55%,#5b9bff);color:#fff;box-shadow:0 4px 14px rgba(160,107,255,.55);transform:translateY(-2px)}
+.tl{align-items:center}.tl .vr{margin:0 5px}
+#shpbar{align-self:center}.shb[aria-pressed=true]{background:linear-gradient(135deg,#ff6fb5,#a06bff 55%,#5b9bff);color:#fff}
+canvas.live.shp{opacity:1}
+.fold{background:var(--f1,#5694f7)}.fold::before{background:var(--f2,#639eff)}
+/* مجلدات مصوّرة (تصاميم الحيوانات) */
+.fold.pic{background:#1a1c22;border:1.5px solid #3a3f4b;color:var(--fg);padding:4px 10px 10px}
+.fold.pic::before,.fold.pic::after{display:none}
+.fold.pic .fz{position:absolute;z-index:0;inset:34px 6px 30px;display:grid;place-items:center;container-type:size;pointer-events:none}
+.fold.pic .fw{position:relative;width:min(100cqw,130cqh);aspect-ratio:1.3;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
+.fold.pic .fw img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.fold.pic .fa{-webkit-mask-image:radial-gradient(ellipse var(--rx) var(--ry) at var(--cx) var(--cy),#000 58%,transparent 100%);mask-image:radial-gradient(ellipse var(--rx) var(--ry) at var(--cx) var(--cy),#000 58%,transparent 100%);transform-origin:var(--cx) var(--py);animation:var(--an) var(--du) ease-in-out var(--dl) infinite;will-change:transform}
+@keyframes fbreath{0%,100%{transform:scale(1.015,1.015)}50%{transform:scale(1.05,1.075)}}
+@keyframes fnod{0%,60%,100%{transform:rotate(0) scale(1.04)}12%{transform:rotate(4deg) scale(1.05)}24%{transform:rotate(-3deg) scale(1.05)}36%{transform:rotate(3deg) scale(1.05)}48%{transform:rotate(-1.5deg) scale(1.045)}}
+@keyframes fpeek{0%,45%,100%{transform:translateY(0) scale(1.02)}10%{transform:translateY(-8%) scale(1.06,1.09)}18%{transform:translateY(1%) scale(1.04,1.02)}26%{transform:translateY(-4%) scale(1.05,1.06)}34%{transform:translateY(0) scale(1.03)}}
+@keyframes fpeeks{0%,50%,100%{transform:translateY(0) scale(1.02)}14%{transform:translateY(-3%) scale(1.03,1.045)}28%{transform:translateY(0) scale(1.025)}38%{transform:translateY(-1.5%) scale(1.03,1.035)}}
+.fold.pic .fh{color:var(--mute)}
+.fold.pic .fn{text-align:center;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px}
+.fgrid .fp{min-height:0;padding:4px;border-radius:14px;background:#262a33;border:2px solid transparent;display:grid;place-items:center;aspect-ratio:1.3}
+.fgrid .fp img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.fgrid .fp[aria-pressed=true]{background:#2f2a52;border-color:#a06bff;color:inherit}
+.flab{font:600 14px "Noto Kufi Arabic",sans-serif;color:var(--mute);margin:0 4px 8px}
+.note{-webkit-touch-callout:none;-webkit-user-drag:none}.note img{-webkit-user-drag:none;pointer-events:none}.note.dragging{opacity:.3;transform:scale(.95)}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+.dg{position:fixed;z-index:60;pointer-events:none;margin:0;transition:none!important;transform:scale(1.07) rotate(2.5deg);animation:glowc 2.4s linear infinite}
+.dg::after{content:"";position:absolute;inset:0;padding:4px;border-radius:inherit;background:conic-gradient(from var(--ang),#ff7ac6,#a06bff,#5b9bff,#a06bff,#ff7ac6);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:spin 2.4s linear infinite;pointer-events:none}
+@keyframes spin{to{--ang:360deg}}
+@keyframes glowc{0%,100%{box-shadow:0 20px 44px rgba(0,0,0,.6),0 0 26px 3px rgba(255,122,198,.6)}33%{box-shadow:0 20px 44px rgba(0,0,0,.6),0 0 26px 3px rgba(160,107,255,.6)}66%{box-shadow:0 20px 44px rgba(0,0,0,.6),0 0 26px 3px rgba(91,155,255,.6)}}
+#books>.fold.drop,#fback.drop,#home.drop{outline:3px solid #ff7ac6;outline-offset:3px;animation:ringc 1.8s linear infinite}
+#books>.fold.drop{transform:scale(1.06)}#fback.drop,#home.drop{background:#2a2250}
+@keyframes ringc{0%,100%{outline-color:#ff7ac6;box-shadow:0 0 22px rgba(255,122,198,.55)}33%{outline-color:#a06bff;box-shadow:0 0 22px rgba(160,107,255,.55)}66%{outline-color:#5b9bff;box-shadow:0 0 22px rgba(91,155,255,.55)}}

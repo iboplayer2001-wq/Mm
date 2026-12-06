@@ -1,0 +1,34 @@
+/* ===== شريط الأدوات v52: ثلاث كبسولات عائمة (تنقّل / أدوات / خيارات) ===== */
+#dock{--tb:clamp(34px,calc((100vw - 76px)/9),46px);--g:linear-gradient(135deg,#ff6fb5,#a06bff 55%,#5b9bff);background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;display:flex;flex-direction:column;gap:7px;padding:calc(env(safe-area-inset-top,0px) + 8px) 8px 0;pointer-events:none}
+#dock>*{pointer-events:auto}
+#dock .srow{background:rgba(22,18,38,.88);border:1px solid #3b3360;border-radius:28px;box-shadow:0 8px 28px rgba(60,20,120,.45);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:4px 8px;-webkit-mask-image:none;mask-image:none}
+#dock .srow>:first-child{margin-inline-start:auto}#dock .srow>:last-child{margin-inline-end:auto}
+#r3{animation:rise .25s ease both}
+#col{display:none}
+#dock .ib svg{width:23px;height:23px;stroke-width:1.75}
+#dock .ib[data-t]{width:var(--tb);height:var(--tb);min-height:var(--tb);border-radius:14px}
+#dock .tl{gap:1px}#dock .tl .vr{margin:0 3px;height:24px}
+#dock .ib[aria-pressed=true]:not([data-t]){background:var(--g);color:#fff;box-shadow:0 4px 14px rgba(160,107,255,.55)}
+#dock .grab{align-self:center;width:64px;height:20px;min-height:20px;margin-top:-3px}
+#dock .grab i{width:34px;height:4px;border-radius:2px;background:#a06bff;opacity:.8}
+#dock #r3 .ib{width:38px;height:38px;min-height:38px}
+#dock #r3 .szb{width:40px}
+#dock #r3 .sw,#dock #r3 input[type=color]{width:26px;min-height:26px;height:26px}
+#menu,#ed.min #menu{top:calc(68px + env(safe-area-inset-top,0px))}
+#dock #r3{overflow:visible;padding:6px 8px;background:rgba(22,18,38,.95)}
+#dock #r3 .chipb{font-size:12.5px;min-height:30px;padding:0 9px;margin-inline:0}
+#opts{flex-wrap:wrap;justify-content:center;gap:4px 3px;width:100%}
+#opts .vr{display:none}
+#opts #dp{order:1}#opts #sizes{order:2}#opts #adj{order:3}#opts #straight{order:4}#opts #smarthi{order:4}#opts #size{order:5;flex:1 0 100px}
+#opts #cgrp{order:9;flex:1 0 100%;justify-content:center;padding:4px 0 2px}
+#opts #cgrp[hidden]{display:none}
+.pp-b{display:flex;gap:8px;align-items:center}
+.pp-dp{width:34px;min-height:34px;height:34px;border-radius:50%;border:0;padding:0;background:#2a2150;color:#d4c2ff;display:grid;place-items:center}.pp-dp svg{width:20px;height:20px}
+#tb{transition:opacity .16s ease,transform .16s ease}
+#ed.focus #tb{opacity:0;transform:translateY(-14px)}#ed.focus #tb,#ed.focus #tb>*{pointer-events:none}
+#peek{position:absolute;top:calc(env(safe-area-inset-top,0px) + 2px);left:50%;transform:translateX(-50%);width:96px;height:26px;z-index:7;display:none;background:none;border:0;padding:0;min-height:0}
+#peek i{display:block;width:46px;height:5px;margin:4px auto;border-radius:3px;background:#a06bff;opacity:.9;box-shadow:0 0 10px rgba(160,107,255,.7)}#ed.focus #peek{display:block}
+@media (prefers-reduced-motion:reduce){#tb{transition:none}}
+
+/* أداة تعديل نص الملف: إطارات متقطعة حول الأسطر */
+.edov{position:absolute;inset:0;pointer-events:none}.edov div{position:absolute;border:1px dashed rgba(124,92,255,.85);border-radius:2px;box-sizing:border-box}
